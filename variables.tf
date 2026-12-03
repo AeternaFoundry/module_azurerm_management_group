@@ -17,11 +17,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.management_groups : (
+        v.name == null || (can(regex("^[a-zA-Z0-9_().-]{1,90}$", v.name)))
+      )
+    ])
+    error_message = "[from validate.ManagementGroupName: must match ^[a-zA-Z0-9_().-]{1,90}$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.management_groups : (
         v.subscription_ids == null || (alltrue([for x in v.subscription_ids : can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", x))]))
       )
     ])
     error_message = "must be a valid UUID"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
