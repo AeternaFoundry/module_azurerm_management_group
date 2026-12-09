@@ -6,6 +6,11 @@ Optional:
     - name
     - parent_management_group_id
     - subscription_ids
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -13,6 +18,12 @@ EOT
     name                       = optional(string)
     parent_management_group_id = optional(string)
     subscription_ids           = optional(set(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
